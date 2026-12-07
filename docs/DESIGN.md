@@ -21,6 +21,7 @@
 | 开球块配额守恒分配 | 采用精确 `Fraction` 最大余额法分配早/午/黄昏开球块槽位 | 模块门面 `service.py` | `src/golf_tee_rank/tee_cap_allocator/contracts.py` `src/golf_tee_rank/tee_cap_allocator/hamilton_tee_quota.py` `src/golf_tee_rank/tee_cap_allocator/service.py` | `tests/test_tee_cap_allocator.py` |
 | 球场策略世代版本库 | SQLite WAL 乐观锁发布/回滚世代，计算 `config_hash` 并广播缓存失效 | 模块门面 `service.py` | `src/golf_tee_rank/course_rank_versioner/contracts.py` `src/golf_tee_rank/course_rank_versioner/epoch_registry.py` `src/golf_tee_rank/course_rank_versioner/service.py` | `tests/test_course_rank_versioner.py` |
 | 开球重排评估账本 | 统计 NDCG@K、MRR 与难度熵，防护空开放/零标签除零边界并持久化账本 | 模块门面 `service.py` | `src/golf_tee_rank/golf_rerank_ledger/contracts.py` `src/golf_tee_rank/golf_rerank_ledger/tee_eval_metrics.py` `src/golf_tee_rank/golf_rerank_ledger/service.py` | `tests/test_golf_rerank_ledger.py` |
+| 订场确认与整组留位裁定 | 重排入口订场确认；实际余位回写驱动难度打散与排序；四人组留位策略仲裁（距开球时长 + 替代时段）；SQLite 事务并发防超卖与重试幂等；霜冻退出原时段并保留原安排/当前去向账本 | 模块门面 `service.py` | `src/golf_tee_rank/booking_confirmation/contracts.py` `src/golf_tee_rank/booking_confirmation/group_hold_arbiter.py` `src/golf_tee_rank/booking_confirmation/booking_store.py` `src/golf_tee_rank/booking_confirmation/service.py` | `tests/test_booking_confirmation.py` |
 
 ## 3. 边界条件与可靠性设计
 

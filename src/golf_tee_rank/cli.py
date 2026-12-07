@@ -33,6 +33,58 @@ def _build_coordinator(db_opt: str | None, snap_opt: str | None, cfg_opt: str | 
     return coord, tmp
 
 
+def _run_booking_demo(coord: GolfTeeCoordinator) -> dict[str, Any]:
+    """在同一个协调器上演示订场确认 -> 四人组留位裁定 -> 实际余位重排 -> 霜冻改派。"""
+    # 前两次 run_fixture 已把样表基线余位同步进订场账本。
+    confirm = coord.confirm_booking(
+        {
+            "booking_id": "demo-booking-tee02",
+            "tee_id": "tee_02",
+            "party_size": 3,
+            "customer_ref": "demo_foursome_incomplete",
+        }
+    )
+    hold = coord.adjudicate_group_hold(
+        {
+            "group_id": "demo-four-group",
+            "party_size": 4,
+            "now_ts": 1733382000,
+            "options": [
+                {"tee_id": "tee_09", "tee_ts": 1733387400, "remaining_spots": 2},
+                {"tee_id": "tee_06", "tee_ts": 1733405400, "remaining_spots": 3},
+            ],
+            "alternative_tee_ids": [],
+        }
+    )
+    rerank_after_booking = coord.run_fixture("tee_sheet_pool.json")
+    closed_map = {item["tee_id"]: item for item in rerank_after_booking["closed_tees"]}
+
+    frost = coord.disrupt_frost(
+        {
+            "frost_event_id": "demo-frost-event-001",
+            "now_ts": 1733390000,
+            "affected_tee_ids": ["tee_02"],
+            "reassignments": [{"booking_id": "demo-booking-tee02", "target_tee_id": "tee_07"}],
+        }
+    )
+    trail = coord.booking_trail("demo-booking-tee02")
+    return {
+        "confirmation": confirm.to_dict(),
+        "group_hold": {
+            "selected_tee_ids": hold.to_dict()["selected_tee_ids"],
+            "decisions": [d.to_dict() for d in hold.adjudication.decisions],
+            "holds": [h.to_dict() for h in hold.holds],
+        },
+        "rerank_after_booking": {
+            "tee_02_closed": closed_map.get("tee_02"),
+            "tee_09_closed": closed_map.get("tee_09"),
+            "availability": rerank_after_booking["availability"],
+        },
+        "frost_disruption": frost.to_dict(),
+        "booking_trail_event_types": [e.event_type for e in trail],
+    }
+
+
 def _run_demo(coord: GolfTeeCoordinator) -> dict[str, Any]:
     epoch1 = coord.run_fixture("tee_sheet_pool.json")
     cal_data = load_json_dict(locate_samples_folder() / "booking_calibration.json")
@@ -47,6 +99,7 @@ def _run_demo(coord: GolfTeeCoordinator) -> dict[str, Any]:
         author_tag="cli_demo",
     )
     epoch2 = coord.run_fixture("tee_sheet_pool.json")
+    booking_demo = _run_booking_demo(coord)
     return {
         "mode": "demo",
         "wal_mode": coord.vault.query_journal_mode(),
@@ -54,6 +107,7 @@ def _run_demo(coord: GolfTeeCoordinator) -> dict[str, Any]:
         "epoch1_result": epoch1,
         "epoch2_hash": updated_spec.config_hash,
         "epoch2_result": epoch2,
+        "booking_demo": booking_demo,
     }
 
 
@@ -112,6 +166,18 @@ def parse_cli_args(argv: list[str] | None = None) -> argparse.Namespace:
     ledger_p = sub.add_parser("ledger-summary")
     ledger_p.add_argument("--course-id", default="pebble_ridge_links")
     ledger_p.add_argument("--limit", type=int, default=10)
+
+    confirm_p = sub.add_parser("booking-confirm")
+    confirm_p.add_argument("--request-file", required=True)
+
+    hold_p = sub.add_parser("group-hold")
+    hold_p.add_argument("--request-file", required=True)
+
+    frost_p = sub.add_parser("frost-disrupt")
+    frost_p.add_argument("--request-file", required=True)
+
+    booking_ledger_p = sub.add_parser("booking-ledger")
+    booking_ledger_p.add_argument("--limit", type=int, default=50)
     return parser.parse_args(argv)
 
 
@@ -136,6 +202,22 @@ def entrypoint(argv: list[str] | None = None) -> int:
                     "epochs": [asdict(e) for e in coord.versioner.epoch_history(args.course_id)],
                     "entries": [asdict(x) for x in coord.ledger.recent_entries(limit=args.limit)],
                 }
+            )
+        elif args.action == "booking-confirm":
+            request = load_json_dict(args.request_file)
+            receipt = coord.confirm_booking(request)
+            TeeCliFormatter.write_json(receipt.to_dict())
+        elif args.action == "group-hold":
+            request = load_json_dict(args.request_file)
+            result = coord.adjudicate_group_hold(request)
+            TeeCliFormatter.write_json(result.to_dict())
+        elif args.action == "frost-disrupt":
+            request = load_json_dict(args.request_file)
+            result = coord.disrupt_frost(request)
+            TeeCliFormatter.write_json(result.to_dict())
+        elif args.action == "booking-ledger":
+            TeeCliFormatter.write_json(
+                {"events": [e.to_dict() for e in coord.booking_ledger(limit=args.limit)]}
             )
         return 0
     except GolfTeeFault as err:

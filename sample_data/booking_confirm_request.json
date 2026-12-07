@@ -1,0 +1,12 @@
+{
+  "booking_id": "sample-booking-0001",
+  "idempotency_key": "sample-idem-0001",
+  "course_id": "pebble_ridge_links",
+  "group_id": "sample-four-group",
+  "customer_ref": "golfer_demo",
+  "tee_id": "tee_02",
+  "tee_ts": 1733389200,
+  "party_size": 3,
+  "open_spots": 3,
+  "now_ts": 1733382000
+}

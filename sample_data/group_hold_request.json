@@ -1,0 +1,13 @@
+{
+  "group_id": "sample-four-group",
+  "course_id": "pebble_ridge_links",
+  "party_size": 4,
+  "now_ts": 1733382000,
+  "policy": {"min_lead_minutes": 60, "hold_ttl_minutes": 120, "select_best": true},
+  "alternative_tee_ids": [],
+  "options": [
+    {"tee_id": "tee_09", "tee_ts": 1733387400, "remaining_spots": 2, "par_tier": "championship"},
+    {"tee_id": "tee_06", "tee_ts": 1733405400, "remaining_spots": 3, "par_tier": "resort"},
+    {"tee_id": "tee_05", "tee_ts": 1733401800, "remaining_spots": 2, "par_tier": "championship"}
+  ]
+}
