@@ -1,0 +1,75 @@
+{
+  "sheet_id": "sheet-pebble-degraded-88",
+  "now_ts": 1733382000,
+  "sheet_slots": 5,
+  "relevant_tee_ids": [],
+  "maintenance_windows": [
+    {"label": "frost_blanket", "start_ts": 1733382000, "end_ts": 1733389200}
+  ],
+  "tee_slots": [
+    {
+      "tee_id": "tee_in_dew_start",
+      "course_loop": "north_18",
+      "tee_block": "morning_prime",
+      "par_tier": "championship",
+      "tee_ts": 1733382000,
+      "open_spots": 4,
+      "frost_hold": false,
+      "cart_path_only": false,
+      "booking_cvr_prior": 0.40,
+      "handicap_slope_fit": 0.92,
+      "pace_of_play_score": 0.90,
+      "green_fee_value": 0.80,
+      "weather_comfort": 0.90,
+      "cart_friction": 0.10
+    },
+    {
+      "tee_id": "tee_closed_frost",
+      "course_loop": "south_9",
+      "tee_block": "morning_prime",
+      "par_tier": "resort",
+      "tee_ts": 1733391000,
+      "open_spots": 4,
+      "frost_hold": true,
+      "cart_path_only": true,
+      "booking_cvr_prior": 0.35,
+      "handicap_slope_fit": 0.85,
+      "pace_of_play_score": 0.85,
+      "green_fee_value": 0.80,
+      "weather_comfort": 0.80,
+      "cart_friction": 0.25
+    },
+    {
+      "tee_id": "tee_ood_anomaly",
+      "course_loop": "east_links",
+      "tee_block": "midday_flow",
+      "par_tier": "championship",
+      "tee_ts": 1733396400,
+      "open_spots": 4,
+      "frost_hold": false,
+      "cart_path_only": false,
+      "booking_cvr_prior": 48.0,
+      "handicap_slope_fit": 35.0,
+      "pace_of_play_score": -20.0,
+      "green_fee_value": 0.90,
+      "weather_comfort": 0.50,
+      "cart_friction": 0.10
+    },
+    {
+      "tee_id": "tee_safe_fallback",
+      "course_loop": "west_exec",
+      "tee_block": "twilight_value",
+      "par_tier": "executive",
+      "tee_ts": 1733407200,
+      "open_spots": 3,
+      "frost_hold": false,
+      "cart_path_only": false,
+      "booking_cvr_prior": 0.22,
+      "handicap_slope_fit": 0.77,
+      "pace_of_play_score": 0.88,
+      "green_fee_value": 0.89,
+      "weather_comfort": 0.82,
+      "cart_friction": 0.15
+    }
+  ]
+}

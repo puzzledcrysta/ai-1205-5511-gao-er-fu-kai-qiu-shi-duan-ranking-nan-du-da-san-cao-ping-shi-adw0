@@ -1,0 +1,14 @@
+[build-system]
+requires = []
+build-backend = ""
+
+[project]
+name = "golf-tee-rank"
+version = "0.1.0"
+description = "Golf tee-time utility scoring, dew-window decay, par-tier spreading, and tee-sheet quota allocator."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+golf-tee-rank = "golf_tee_rank.cli:entrypoint"

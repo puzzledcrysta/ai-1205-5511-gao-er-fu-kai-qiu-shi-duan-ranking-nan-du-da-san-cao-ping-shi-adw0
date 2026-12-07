@@ -1,0 +1,14 @@
+services:
+  golf-tee-rank:
+    build: .
+    ports:
+      - "${PORT:-18511}:8000"
+    environment:
+      PYTHONPATH: /app/src
+      GOLF_TEE_DB: /app/data/golf_tee.db
+      GOLF_TEE_SNAPSHOT: /app/data/course_epoch_snapshot.json
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3

@@ -1,0 +1,15 @@
+{
+  "calibration_id": "golf-cal-autumn-w4",
+  "observations": [
+    {"logits": [4.2, 1.0, 0.3], "target": 0},
+    {"logits": [3.1, 2.5, 0.4], "target": 1},
+    {"logits": [0.8, 3.8, 0.5], "target": 1},
+    {"logits": [4.0, 2.7, 0.2], "target": 1},
+    {"logits": [0.3, 0.6, 4.1], "target": 2},
+    {"logits": [3.5, 2.4, 0.6], "target": 0},
+    {"logits": [0.9, 3.3, 2.0], "target": 2},
+    {"logits": [4.6, 1.8, 0.3], "target": 0},
+    {"logits": [2.2, 2.0, 1.9], "target": 1},
+    {"logits": [0.5, 4.4, 0.8], "target": 1}
+  ]
+}
